@@ -18,7 +18,7 @@ cd tools
 npm install
 node serve.mjs                 # http://localhost:8080/ (working copy) and /original/
 node mirror.mjs                # refresh ../site/original/ and the assets from the live site
-node check.mjs [baseUrl] [--static]   # broken links/files, JS errors, requests reaching the live site
+node check.mjs [baseUrl] [--static] [--pages /,/quem-somos/]   # broken links/files, JS errors, requests reaching the live site
 node shoot.mjs <url> <prefix> [1440,1100,390] [--full]   # screenshots + broken/leaking requests
 node build-pages.mjs [--base /zanthus_website] [--out ../_site]   # the GitHub Pages build
 ```
@@ -32,7 +32,7 @@ The `redesign` branch is published at <https://psygo.github.io/zanthus_website/>
 + `.github/workflows/pages.yml` deploys on every push to `redesign`. It can also be run by hand from the Actions tab, on the `redesign` branch. The `github-pages` environment allows deploys from `main` and `redesign` only. When the redesign is merged, change the workflow's branch to `main`.
 + `tools/build-pages.mjs` builds `_site/` (ignored by git). Pages serves the site under `/zanthus_website/`, and every URL in the site is root-relative, so the build prefixes them in the HTML and CSS. JS files are left alone. It also adds `noindex` and the `/original.html` redirect.
 + Pages is static, so the `admin-ajax.php`/`wp-json` stub from `serve.mjs` doesn't exist there. Those requests return 404 (the job pages make one on load), and forms on mirrored pages fail without sending anything.
-+ To check the deployed site: `node check.mjs https://psygo.github.io/zanthus_website`. To check a build locally, serve its parent folder (`node serve.mjs <dir containing zanthus_website/> 8090`) and pass `http://localhost:8090/zanthus_website`.
++ To check the deployed site, list the pages to load: `node check.mjs https://psygo.github.io/zanthus_website --pages /,/quem-somos/`. A full run (628 page loads) trips GitHub's rate limit, and Pages then answers 429 to this machine for a while. To check a build locally, serve its parent folder (`node serve.mjs <dir containing zanthus_website/> 8090`) and pass `http://localhost:8090/zanthus_website`.
 
 ## What the mirror does
 
