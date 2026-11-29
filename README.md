@@ -1,5 +1,7 @@
 # Zanthus Website Improved
 
+> The new and improved version: [psygo.github.io/zanthus_website](https://psygo.github.io/zanthus_website/)
+
 ## Key Improvements
 
 - The form on the main page now doesn't lose padding on the right side around 1100px viewport width.
