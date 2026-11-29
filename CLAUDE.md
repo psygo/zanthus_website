@@ -10,7 +10,9 @@
 
 ## Project rules
 
-+ `site/index.html`, served at `/`, is the working copy: make every change there or in files it loads, such as `patches/`.
-+ `site/original.html` is the untouched mirror of the live site. Never edit it by hand; only `tools/mirror.mjs` regenerates it.
++ The working copy is every page under `site/` outside `site/original/` (the homepage is `site/index.html`, served at `/`). Make every change there or in files the pages load, such as `patches/`.
++ `site/original/`, served at `/original/`, is the untouched mirror of the live site. Never edit it by hand; only `tools/mirror.mjs` regenerates it.
++ `site/wp-content/` and `site/wp-includes/` are shared by both trees, so never hand-edit them: a change there would also alter the original. Override in `patches/` instead.
++ After changing pages or patches, run `node tools/check.mjs` (with the server running) before committing.
 + Documentation goes in `Docs.md`. `README.md` and `TODO.md` belong to the user: don't edit them.
 + Markdown: `+` for bullets, one paragraph per line (no hard wrapping).

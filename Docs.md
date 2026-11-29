@@ -4,19 +4,21 @@ Work on improving <https://zanthus.com.br/>, a WordPress site built with Element
 
 ## Layout
 
-+ `site/`: the local site, built from a static mirror of the live homepage taken 2026-11-29.
-  + `index.html`, served at `/`, is the working copy: what we change from here on. It currently loads `patches/gutter-fix.css` on top of the mirrored page.
-  + `original.html`, served at `/original.html`, is faithful to the live page, bugs included. Keep it untouched as the before-picture.
++ `site/`: the local site, built from a static mirror of every page of the live site (first taken 2026-11-29).
+  + Everything outside `site/original/` is the working copy, served at `/`: what we change from here on. Pages keep their live paths (`/quem-somos/` is `site/quem-somos/index.html`), link to each other locally and load `patches/gutter-fix.css` on top of the mirrored page.
+  + `original/`, served at `/original/`, is the same pages as the live site serves them, bugs included, with links that stay inside `/original/`. Keep it untouched as the before-picture. The old `/original.html` URL redirects there.
+  + `wp-content/` and `wp-includes/` hold the images, CSS and JS that both trees share. Don't edit them by hand; override in `patches/`.
 + `patches/`: CSS meant to be pasted into the live WordPress, served at `/patches/`.
-+ `tools/`: the mirror script, a local server and a screenshot script (Playwright driving the installed Google Chrome).
++ `tools/`: mirror, local server, site checker and screenshot script (Playwright driving the installed Google Chrome).
 
 ## Running
 
 ```sh
 cd tools
 npm install
-node serve.mjs                 # http://localhost:8080/ (working copy) and /original.html
-node mirror.mjs                # refresh ../site/original.html and the assets from the live site
+node serve.mjs                 # http://localhost:8080/ (working copy) and /original/
+node mirror.mjs                # refresh ../site/original/ and the assets from the live site
+node check.mjs [--static]      # broken links/files, JS errors, requests reaching the live site
 node shoot.mjs <url> <prefix> [1440,1100,390] [--full]   # screenshots + broken/leaking requests
 ```
 
@@ -24,13 +26,13 @@ If port 8080 is taken, `serve.mjs` moves to the next free port and prints the ad
 
 ## What the mirror does
 
-+ `mirror.mjs` rewrites `site/original.html` and the assets on every run. It creates `site/index.html` only when it's missing and never overwrites it, so the working copy is safe.
-+ Loads the live page in Chrome at four viewports, scrolling to the bottom, and saves every `wp-content`/`wp-includes` file it requests. It then sweeps the HTML and CSS for asset URLs the browser skipped (other `srcset` sizes, fonts) and downloads those too.
-+ Rewrites asset URLs to root-relative paths. Links to other pages (Soluções, blog posts…) still go to the live site.
++ Finds the pages from the Yoast sitemaps (`/sitemap_index.xml`) plus every same-site link found while crawling: the pages, blog posts, job openings, and category, tag and pagination archives.
++ Loads each page in Chrome at a desktop and a mobile width, scrolling to the bottom, and saves every `wp-content`/`wp-includes` file it requests. It then sweeps the HTML and CSS for asset URLs the browser skipped (other `srcset` sizes, fonts) and downloads those too. While crawling it blocks third-party requests and the site's own tracking endpoints, so the crawl doesn't count as visits in Zanthus's analytics.
++ Rewrites `site/original/` and the assets on every run. A working-copy page is created only when it's missing. On later runs the only change made to an existing one is pointing links that still go to the live site at their local page, so hand edits are safe.
++ Rewrites asset URLs to root-relative paths and links between mirrored pages to local paths. Links to anything that isn't mirrored (the search form, feeds, other sites such as the Mailchimp e-book pages) still go to the live site.
 + Removes tracking: gtag/GTM (which also loads Hotjar and DoubleClick), Microsoft Clarity, the Facebook pixel (PixelYourSite) and the visitor-stats plugin.
 + Points `admin-ajax.php` and `wp-json` at a stub in `serve.mjs`, so submitting the form locally never creates a real lead.
 + The YouTube video still streams from YouTube.
-+ Only the homepage is mirrored.
 
 ## The side-gutter bug
 
