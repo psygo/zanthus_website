@@ -1,8 +1,10 @@
 // Checks the local site end to end.
-//   node check.mjs [baseUrl=http://localhost:8080] [--static]
+//   node check.mjs [baseUrl=http://localhost:8080] [--static] [--pages /,/quem-somos/]
 //
 // baseUrl may include a path, for a copy served under a subpath, such as the
-// GitHub Pages build (https://<user>.github.io/<repo>).
+// GitHub Pages build (https://<user>.github.io/<repo>). --pages limits the
+// browser part to the listed page paths: a full run against GitHub Pages
+// (628 loads) trips its rate limit and ends in 429s.
 //
 // Static (no browser): every root-relative page link in both trees points at
 // a page that exists, and which links still go to the live site.
@@ -22,6 +24,7 @@ const args = process.argv.slice(2);
 const base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:8080';
 const staticOnly = args.includes('--static');
 const origin = new URL(base).origin;
+const only = args.includes('--pages') ? new Set((args[args.indexOf('--pages') + 1] ?? '').split(',').filter(Boolean)) : null;
 const LIVE_RE = /(^|\.)zanthus\.com\.br$/;
 
 async function htmlFiles(dir) {
@@ -95,7 +98,11 @@ const VIEWPORTS = [
   { name: 'mobile', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 ];
 const problems = [];
-const queue = [...working, ...original].flatMap((p) => VIEWPORTS.map((vp) => ({ p, vp })));
+if (only) {
+  const unknown = [...only].filter((o) => !pages.some((p) => p.path === o));
+  if (unknown.length) console.log(`\n--pages: no such page: ${unknown.join(', ')}`);
+}
+const queue = [...working, ...original].filter((p) => !only || only.has(p.path)).flatMap((p) => VIEWPORTS.map((vp) => ({ p, vp })));
 const total = queue.length;
 
 async function worker() {
