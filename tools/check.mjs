@@ -1,6 +1,9 @@
 // Checks the local site end to end.
 //   node check.mjs [baseUrl=http://localhost:8080] [--static]
 //
+// baseUrl may include a path, for a copy served under a subpath, such as the
+// GitHub Pages build (https://<user>.github.io/<repo>).
+//
 // Static (no browser): every root-relative page link in both trees points at
 // a page that exists, and which links still go to the live site.
 // Browser: loads every page of the working tree (and every page of the
@@ -18,6 +21,7 @@ const SITE = path.resolve(HERE, '..', 'site');
 const args = process.argv.slice(2);
 const base = args.find((a) => a.startsWith('http')) ?? 'http://localhost:8080';
 const staticOnly = args.includes('--static');
+const origin = new URL(base).origin;
 const LIVE_RE = /(^|\.)zanthus\.com\.br$/;
 
 async function htmlFiles(dir) {
@@ -112,8 +116,12 @@ async function worker() {
         return route.abort();
       },
     );
+    page.on('request', (r) => {
+      // same host but outside the base path: a root-relative URL the build didn't prefix
+      if (r.url().startsWith(origin + '/') && !r.url().startsWith(base + '/')) issues.add(`outside the base path: ${r.url().slice(origin.length)}`);
+    });
     page.on('response', (r) => {
-      if (r.status() >= 400 && r.url().startsWith(base)) issues.add(`${r.status()} ${r.url().slice(base.length)}`);
+      if (r.status() >= 400 && r.url().startsWith(origin + '/')) issues.add(`${r.status()} ${r.url().slice(origin.length)}`);
     });
     page.on('pageerror', (e) => issues.add(`JS error: ${e.message.split('\n')[0]}`));
     try {
