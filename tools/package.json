@@ -1,0 +1,13 @@
+{
+  "name": "zanthus-tools",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "mirror": "node mirror.mjs",
+    "shoot": "node shoot.mjs",
+    "serve": "node serve.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}
