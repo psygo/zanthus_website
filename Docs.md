@@ -39,6 +39,11 @@ If port 8080 is taken, `serve.mjs` moves to the next free port and prints the ad
 On this branch `/` is a new homepage, built as plain HTML, CSS and a little JS so it can later move to Astro or be rebuilt in Elementor. The other pages are still the mirrored ones, and `/original/` is the live site's homepage for comparison.
 
 + Files: `site/index.html`, plus `site/assets/` for CSS, JS, the self-hosted font (Plus Jakarta Sans, one variable file), the icon sprite (Lucide, ISC licence) and optimized images.
++ Logo, in `assets/img/`:
+  + `zanthus-logo.svg` is the full logo; `zanthus-logo-branco.svg` is the same in white, for dark backgrounds, like the original white PNG.
+  + `zanthus-simbolo.svg` is the stylized Z alone.
+  + `favicon.svg` is the symbol on a white rounded tile; `favicon-32.png` and `apple-touch-icon.png` are rendered from it.
+  + Zanthus publishes no vector logo, so these were traced with potrace, one layer per colour (navy `#02335C`, gray `#AAAFAC`): the symbol from the 500px favicon JPEG, the lettering from the 539px logo PNG. They're sharp at any size, but they're traces of small images. If Zanthus has the original vector file (AI, EPS, PDF or SVG), use that instead.
 + Brand: navy `#0a1f3a`/`#0e315a` and cyan `#019dcd` from the current site. Buttons and links use a darker cyan, `#00749d`, so white text keeps 4.5:1 contrast. Each product keeps the accent colour of its logo.
 + All copy and figures come from Zanthus's own site and posts. Two things are placeholders:
   + The dashboard in the hero is an illustration, to be replaced by real Zeus Retail screenshots.
