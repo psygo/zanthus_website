@@ -9,8 +9,9 @@
   + Commit them as they are, on their own, on `main` (switch to `main` first; their edits carry over), and push. The message summarizes what the user changed.
   + Then merge `main` into every other branch (`git branch` lists them; today that's `redesign`) and push each one. If a merge conflicts in files other than these two, resolve it keeping both sides' intent.
   + Sync with merges, never by rebasing or cherry-picking, so published history stays intact.
-+ Messages: an imperative summary line of at most 72 characters, a blank line, then a body wrapped at 72 columns that says why the change was made, not just what changed.
-+ Never commit `node_modules/`, scratch files, screenshots from testing, or secrets.
++ Every push to `redesign` deploys it to GitHub Pages at <https://psygo.github.io/zanthus_website/> (see Docs.md). After such a push, confirm the deploy succeeded (`gh run list --workflow pages.yml`). If pages changed, run `node tools/check.mjs https://psygo.github.io/zanthus_website` once it's live.
++ Messages: an imperative summary line of at most 72 characters, a blank line, then a body wrapped at 72 columns that says why the change was made, not just what changed. Merge commits too.
++ Never commit `node_modules/`, scratch files, screenshots from testing, or secrets. The repo is public.
 + Never rewrite published history (no force-push, no amending pushed commits) unless the user asks.
 
 ## Project rules
