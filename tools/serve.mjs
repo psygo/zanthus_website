@@ -1,6 +1,6 @@
 // Static server for the local site.
 //   node serve.mjs [root=../site] [port=8080]
-// / is the working copy (index.html), /original.html the untouched mirror.
+// / is the working copy, /original/ the untouched mirror of the live site.
 // AJAX/REST endpoints answer with a stub so forms never reach the live site.
 // /patches/* is served from ../patches, so edits show up on reload.
 
@@ -52,7 +52,19 @@ const server = http
       res.writeHead(403).end();
       return;
     }
-    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+    // The original used to be a single page here.
+    if (url.pathname === '/original.html') {
+      res.writeHead(301, { location: '/original/' }).end();
+      return;
+    }
+    if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
+      // /quem-somos -> /quem-somos/, like WordPress, so relative URLs resolve.
+      if (!url.pathname.endsWith('/')) {
+        res.writeHead(301, { location: url.pathname + '/' + url.search }).end();
+        return;
+      }
+      file = path.join(file, 'index.html');
+    }
     fs.readFile(file, (err, buf) => {
       if (err) {
         res.writeHead(404).end('not found');
