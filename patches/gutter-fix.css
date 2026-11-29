@@ -1,0 +1,72 @@
+/*
+ * Zanthus: side-gutter fix
+ *
+ * Elementor only gives the sections side padding from the tablet breakpoint
+ * (<=1024px) down. On desktop the content box is 1170px wide (header: 1300px),
+ * so between 1025px and ~1230px the logo, the header button, the hero form and
+ * most section content sat flush against the viewport edges, and the form's
+ * -5px column-gap margin made the page scroll sideways by 5px.
+ *
+ * Where to paste on WordPress: Appearance > Customize > Additional CSS (it loads
+ * after Elementor's stylesheets). The selectors are specific enough to also win
+ * from Elementor > Site Settings > Custom CSS.
+ */
+
+/* Desktop: 30px gutter, matching what the sections already use on tablet.
+   Skipped: sections holding a video (edge to edge by design) and the e-book
+   section 8325d8f, whose heading row paints its own full-width gradient
+   (its cards get their own gutter further down). */
+@media (width > 1024px) {
+  body .elementor .elementor-section.elementor-top-section:not(:has(.elementor-widget-video)):not([data-id="8325d8f"]) {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+
+/* Header below ~1300px: the fixed 20/56/3/21% columns wrap "Contato" onto a
+   second line and, near 1025px, break the button label in two. Let logo, search
+   and button take their natural width, give the menu the rest, and tighten the
+   menu (20px gaps, 14px type). */
+@media (1024px < width < 1300px) {
+  body [data-elementor-type="header"] [data-id="67fbf346"] > .elementor-container > .elementor-column.elementor-element {
+    width: auto;
+    flex: 0 0 auto;
+  }
+  body [data-elementor-type="header"] [data-id="67fbf346"] > .elementor-container > .elementor-column.elementor-element[data-id="1235d15f"] {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-left: 24px;
+  }
+  body [data-elementor-type="header"] .elementor-widget-nav-menu.elementor-element {
+    --e-nav-menu-horizontal-menu-item-margin: 10px;
+  }
+  body [data-elementor-type="header"] .elementor-nav-menu--main .elementor-item {
+    font-size: 14px;
+  }
+  body [data-elementor-type="header"] .elementor-widget-button .elementor-button {
+    white-space: nowrap;
+  }
+}
+
+/* E-book cards (footer template, so on every page): the 1200px cards row sat
+   flush on narrow desktops, and 16px / 2px from the edges on tablet / mobile.
+   Inset only the cards row so they line up with the rest of the page (30px,
+   15px on mobile); the heading row and its gradient stay full width. */
+@media (width < 1260px) {
+  body .elementor .elementor-element[data-id="0cddcfb"] {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
+@media (max-width: 1024px) {
+  body .elementor .elementor-element[data-id="0cddcfb"] {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+@media (max-width: 767px) {
+  body .elementor .elementor-element[data-id="0cddcfb"] {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
