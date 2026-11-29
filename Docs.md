@@ -34,6 +34,21 @@ If port 8080 is taken, `serve.mjs` moves to the next free port and prints the ad
 + Points `admin-ajax.php` and `wp-json` at a stub in `serve.mjs`, so submitting the form locally never creates a real lead.
 + The YouTube video still streams from YouTube.
 
+## Redesign (branch `redesign`)
+
+On this branch `/` is a new homepage, built as plain HTML, CSS and a little JS so it can later move to Astro or be rebuilt in Elementor. The other pages are still the mirrored ones, and `/original/` is the live site's homepage for comparison.
+
++ Files: `site/index.html`, plus `site/assets/` for CSS, JS, the self-hosted font (Plus Jakarta Sans, one variable file), the icon sprite (Lucide, ISC licence) and optimized images.
++ Brand: navy `#0a1f3a`/`#0e315a` and cyan `#019dcd` from the current site. Buttons and links use a darker cyan, `#00749d`, so white text keeps 4.5:1 contrast. Each product keeps the accent colour of its logo.
++ All copy and figures come from Zanthus's own site and posts. Two things are placeholders:
+  + The dashboard in the hero is an illustration, to be replaced by real Zeus Retail screenshots.
+  + The contact form sends nothing; it shows a "prototype" message.
++ First view on mobile: 15 requests and 234 KB, against 150 requests and 4.9 MB for the original homepage served locally without its trackers.
++ Inconsistencies found in Zanthus's content, to confirm with them:
+  + Store count: 9,000 on the homepage, 4,000 on "Quem somos".
+  + Years: "+44 anos" on the homepage, but the company was founded in 1978. The redesign says "Desde 1978".
+  + The logos labelled as clients are technology partners (Toshiba, Epson…). The redesign labels them as partners.
+
 ## The side-gutter bug
 
 Elementor gives the sections side padding (30px, 15px on mobile) only from the tablet breakpoint (≤1024px) down. On desktop the content box is 1170px wide (the header's is 1300px) with no padding. So between 1025px and about 1230px the logo, the header button, the hero form and most section content sat flush against the viewport edges. The form's −5px column-gap margin also made the page scroll sideways by 5px. In the same range the header menu wrapped "Contato" onto a second line until about 1300px, and the e-book cards sat 2px from the edges on mobile.

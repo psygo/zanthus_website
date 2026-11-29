@@ -3,7 +3,7 @@
 ## Commits and pushes
 
 + Claude owns the git history of this repo. Commit each finished, verified change without waiting to be asked, and keep commits small and logical: one concern per commit.
-+ Commit on `main`. Once the GitHub remote (`origin`) exists, push after every commit. Until then, commit only.
++ Commit on `main`, except redesign work: that lives on the `redesign` branch and is pushed to `origin/redesign` until the user decides to merge it. Push after every commit.
 + Messages: an imperative summary line of at most 72 characters, a blank line, then a body wrapped at 72 columns that says why the change was made, not just what changed.
 + Never commit `node_modules/`, scratch files, screenshots from testing, or secrets.
 + Never rewrite published history (no force-push, no amending pushed commits) unless the user asks.
