@@ -15,6 +15,7 @@
   - And the stats wide card is on top of the YouTube video title, not covering everything properly.
 - Are most potential clients coming into the mobile or desktop version of the website?
 - Maybe they also need to put their own AI up front, since they have one and it's so important nowadays.
+- The website has many files with raw photos, which bloat the HTML pages sizes by a lot. In total, it amounts to 350+ MB, a simple blog and landing page shouldn't be of that size.
 
 ## Discussion
 
